@@ -1,8 +1,9 @@
 import Hero from '../components/Hero'
 import ProductRange from '../components/ProductRange'
 import AboutShowcase from '../components/AboutShowcase'
+import ReachShowcase from '../components/ReachShowcase'
 import ProjectsShowcase from '../components/ProjectsShowcase'
-import { Reveal, Slider, Reach, A } from '../components/ui'
+import { Reveal, Slider, A } from '../components/ui'
 import { steps } from '../lib/data'
 
 export default function Home() {
@@ -20,7 +21,7 @@ export default function Home() {
     </section>
 
 
-    <Reach />
+    <ReachShowcase />
 
     <ProjectsShowcase />
   </>)
