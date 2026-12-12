@@ -859,3 +859,50 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand)!impo
   .abx-stat b{font-size:20px;white-space:nowrap;letter-spacing:-.02em}
   .abx-stat span{font-size:11.5px;line-height:1.3;margin-top:3px}
 }
+
+/* ===== v26: Projects showcase (home) ===== */
+.pj{position:relative;overflow:hidden;padding:56px 6% 84px;background:
+ radial-gradient(60% 50% at 10% 10%,rgba(255,255,255,.7),transparent 70%),
+ radial-gradient(50% 40% at 90% 30%,rgba(220,170,160,.22),transparent 70%),
+ linear-gradient(115deg,#fbf0ea,#f8e9e2 50%,#fbf1ec)}
+.pj:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+ linear-gradient(118deg,transparent 18%,rgba(200,150,140,.18) 18.2%,transparent 18.6%),
+ linear-gradient(62deg,transparent 70%,rgba(200,150,140,.15) 70.2%,transparent 70.6%)}
+.pj:after{content:"";position:absolute;right:-8%;bottom:-120px;width:42%;height:200px;border-radius:50% 0 0 0;transform:rotate(-8deg);background:radial-gradient(circle at 70% 40%,#b3171f,#6e0a12 70%);box-shadow:0 0 60px rgba(150,10,25,.35);pointer-events:none}
+.pj>*{position:relative;z-index:1}
+.pj-head{text-align:center;max-width:900px;margin:0 auto 34px}
+.pj-eye{display:flex;align-items:center;justify-content:center;gap:22px;font:700 13px Inter,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#a0141f;margin-bottom:6px}
+.pj-eye i{width:54px;height:1.5px;background:#a0141f}
+.pj-head h2{font:500 clamp(34px,4.6vw,66px)/1.08 'Cormorant Garamond',Georgia,serif;color:#161212;letter-spacing:-.01em}
+.pj-head h2 em{color:#a0141f;font-style:italic;font-weight:600}
+.pj-sub{font:500 clamp(15px,1.4vw,22px)/1.4 'Cormorant Garamond',Georgia,serif;color:#4a4343;margin:10px auto 0;max-width:760px}
+.pj-rule{display:block;width:118px;height:2px;background:#a0141f;margin:22px auto 0}
+.pj-grid{display:grid;grid-template-columns:1.58fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;max-width:1280px;margin:0 auto;aspect-ratio:1547/497}
+.pj-cell{min-width:0;min-height:0}.pj-cell.big{grid-row:1/3}
+.pj-cell>.pj-tile{height:100%}
+.pj-tile{position:relative;display:block;overflow:hidden;border-radius:14px;box-shadow:0 16px 38px rgba(90,30,30,.22);background:#2a1a1a}
+.pj-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pj-tile:hover img{transform:scale(1.07)}
+.pj-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(40,12,10,.86));pointer-events:none}
+.pj-cap{position:absolute;z-index:2;left:20px;right:18px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff}
+.pj-cap:before{content:"";position:absolute;left:0;bottom:calc(100% - 2px);width:56px;height:2.5px;background:#e0102f;border-radius:2px}
+.pj-cell.big .pj-cap:before{width:68px}
+.pj-cap b{font:500 clamp(18px,1.9vw,28px)/1.1 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 10px rgba(0,0,0,.5);padding-top:12px}
+.pj-cell.big .pj-cap b{font-size:clamp(24px,2.7vw,40px)}
+.pj-cap i{flex:none;width:42px;height:42px;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:.35s}
+.pj-tile:hover .pj-cap i{background:#fff;color:#a0141f;transform:translateX(4px)}
+.pj-more{text-align:center;margin-top:34px}
+.pj-btn{display:inline-flex;align-items:center;gap:16px;padding:18px 42px;border-radius:8px;background:linear-gradient(180deg,#b3082a,#8a0a1e);color:#fff;font:700 14px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 30px rgba(150,10,35,.4);transition:transform .35s,box-shadow .35s}
+.pj-btn:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(150,10,35,.5);color:#fff}.pj-btn svg{transition:transform .35s}.pj-btn:hover svg{transform:translateX(5px)}
+@media(max-width:900px){
+ .pj{padding:44px 5% 70px}
+ .pj-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto;gap:12px}
+ .pj-cell,.pj-cell.big{grid-row:auto;aspect-ratio:4/3}
+ .pj-cell.big{grid-column:1/-1;aspect-ratio:16/10}
+ .pj-cap{left:12px;right:10px;bottom:10px}.pj-cap i{width:32px;height:32px}.pj-cap i svg{width:16px;height:16px}
+ .pj-cap b{font-size:18px}.pj-cell.big .pj-cap b{font-size:24px}
+ .pj-eye{gap:12px;letter-spacing:.26em}.pj-eye i{width:28px}
+ .pj-btn{padding:16px 30px;font-size:12.5px}
+ .pj:after{width:70%;height:140px;bottom:-90px}
+}
+.pj-grid{max-width:1480px}.pj-sub{max-width:1000px}.pj-head{max-width:1100px}

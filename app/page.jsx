@@ -1,8 +1,9 @@
 import Hero from '../components/Hero'
 import ProductRange from '../components/ProductRange'
 import AboutShowcase from '../components/AboutShowcase'
+import ProjectsShowcase from '../components/ProjectsShowcase'
 import { Reveal, Slider, Reach, A } from '../components/ui'
-import { steps, projects } from '../lib/data'
+import { steps } from '../lib/data'
 
 export default function Home() {
   return (<>
@@ -21,10 +22,6 @@ export default function Home() {
 
     <Reach />
 
-    <section id="projects" className="sec">
-      <Reveal className="head"><p className="eyebrow">Our Work</p><h2>Featured Projects</h2></Reveal>
-      <Slider variant="flat" items={projects.slice(0, 4).map(([t, src]) => ({ t, src }))} />
-      <Reveal><div className="sl-more"><A href="/projects" className="btn">View More Projects</A></div></Reveal>
-    </section>
+    <ProjectsShowcase />
   </>)
 }
