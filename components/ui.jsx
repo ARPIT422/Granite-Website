@@ -8,9 +8,23 @@ export function A({ href = '', children, ...p }) {
   const internal = href.startsWith('/') || (href.startsWith('#') && href.length > 1)
   return internal ? <Link href={href} {...p}>{children}</Link> : <a href={href} {...p}>{children}</a>
 }
+export function useInView(ref, { on = .3, off = .04, wait = 0 } = {}) {
+  const [v, setV] = useState(false)
+  useEffect(() => {
+    const el = ref.current; if (!el) return
+    let t, vis = false
+    const apply = s => { clearTimeout(t); t = setTimeout(() => setV(s), s ? Math.max(0, wait - performance.now()) : 0) }
+    const io = new IntersectionObserver(([e]) => {
+      const seen = e.intersectionRatio >= on || e.intersectionRect.height > innerHeight * .4
+      if (seen && !vis) { vis = true; apply(true) } else if (!seen && e.intersectionRatio < off && vis) { vis = false; apply(false) }
+    }, { threshold: [0, .04, .1, .2, .3, .5, .75, 1] })
+    io.observe(el); return () => { io.disconnect(); clearTimeout(t) }
+  }, [])
+  return v
+}
 export function Reveal({ children, d = 0, className = '' }) {
   const r = useRef(null); const [on, setOn] = useState(false)
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); o.disconnect() } }, { threshold: .15 }); o.observe(r.current); return () => o.disconnect() }, [])
+  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= .15 || (e.isIntersecting && e.intersectionRect.height > innerHeight * .25)) setOn(true); else if (!e.isIntersecting) setOn(false) }, { threshold: [0, .15, .3] }); o.observe(r.current); return () => o.disconnect() }, [])
   return <div ref={r} className={'rv ' + (on ? 'in ' : '') + className} style={{ transitionDelay: d + 'ms' }}>{children}</div>
 }
 export function Count({ to, suf }) {
@@ -119,5 +133,6 @@ export function CtaBand() {
   )
 }
 export function PageHero({ eyebrow, title, em, lead, crumb }) {
-  return (<section className="phero"><GraniteBg /><div className="phero-c"><p className="eyebrow fade1">{eyebrow}</p><h1 className="fade2">{title} <em>{em}</em></h1><p className="lead fade3">{lead}</p><p className="crumb fade4"><A href="/#home">Home</A> / {crumb}</p></div></section>)
+  const ref = useRef(null); const on = useInView(ref, { wait: 1900 })
+  return (<section ref={ref} className={'phero' + (on ? ' on' : '')}><GraniteBg /><div className="phero-c"><p className="eyebrow fade1">{eyebrow}</p><h1 className="fade2">{title} <em>{em}</em></h1><p className="lead fade3">{lead}</p><p className="crumb fade4"><A href="/#home">Home</A> / {crumb}</p></div></section>)
 }

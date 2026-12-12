@@ -1,0 +1,12 @@
+/* generic text entrance (see ScrollFx.jsx) */
+.fx{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.8,.2,1) var(--fxd,0ms),transform .95s cubic-bezier(.2,.8,.2,1) var(--fxd,0ms)}
+.fx-in .fx{opacity:1;transform:none}
+
+/* Hero + page heroes: play the intro every time they come into view (and only after the loader has gone) */
+.hx .fade1,.hx .fade2,.hx .fade3,.hx .fade4,.phero .fade1,.phero .fade2,.phero .fade3,.phero .fade4{animation:none;opacity:0;transform:translateY(30px)}
+.hx.on .fade1,.phero.on .fade1{animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.hx.on .fade2,.phero.on .fade2{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .22s forwards}
+.hx.on .fade3,.phero.on .fade3{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .46s forwards}
+.hx.on .fade4,.phero.on .fade4{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .72s forwards}
+
+@media(prefers-reduced-motion:reduce){.fx,.hx .fade1,.hx .fade2,.hx .fade3,.hx .fade4,.phero .fade1,.phero .fade2,.phero .fade3,.phero .fade4{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
