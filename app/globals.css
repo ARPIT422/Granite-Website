@@ -940,3 +940,19 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand)!impo
  .rx-ic{width:50px;height:50px}.rx-mk,.rx-chips{margin-left:0}
  .rx-chips{gap:10px}.rx-chips span{padding:9px 16px;font-size:13px}.rx-mk{letter-spacing:.16em}
 }
+
+/* ===== v26: export rays travelling from India across the globe ===== */
+.rx-stage{position:relative}
+.rx-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 72%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+@media(max-width:1000px){.rx-fx{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}}
+.rx-ray,.rx-tail{fill:none;stroke-linecap:round;stroke-dasharray:.09 1.4;stroke-dashoffset:.09;opacity:0;animation:rxray 3.6s cubic-bezier(.45,.05,.4,1) infinite;animation-delay:var(--d)}
+.rx-ray{stroke:#ffe3d6;stroke-width:2.6}
+.rx-tail{stroke:rgba(255,110,80,.75);stroke-width:1.6;stroke-dasharray:.26 1.4;stroke-dashoffset:.26}
+@keyframes rxray{0%{stroke-dashoffset:.26;opacity:0}6%{opacity:1}60%{opacity:1}68%{stroke-dashoffset:-1.05;opacity:0}100%{stroke-dashoffset:-1.05;opacity:0}}
+.rx-ring{fill:none;stroke:#ff9d85;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:rxring 3.6s ease-out infinite;animation-delay:var(--d)}
+@keyframes rxring{0%,64%{transform:scale(.4);opacity:0}68%{transform:scale(.8);opacity:.95}100%{transform:scale(4.6);opacity:0}}
+.rx-dot{fill:#fff;opacity:0;animation:rxdot 3.6s ease-out infinite;animation-delay:var(--d)}
+@keyframes rxdot{0%,62%{opacity:0}68%{opacity:1}86%{opacity:.3}100%{opacity:0}}
+.rx-org{fill:none;stroke:#ff8a68;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:rxorg 3s ease-out infinite}
+@keyframes rxorg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(6.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rx-ray,.rx-tail,.rx-ring,.rx-dot,.rx-org{animation:none}}

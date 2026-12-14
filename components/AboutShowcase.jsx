@@ -48,10 +48,10 @@ export default function AboutShowcase() {
       <div className="abx-grid">
         <div className="abx-text">
           <R><h2>Crafting Natural Stone.<br />Building <em>Timeless Legacies.</em></h2></R>
-          <R d={200}><p className="abx-p">MM Enterprises is a leading manufacturer and exporter of premium Lakha Red Granite. With our own quarries, state-of-the-art processing facilities, and a commitment to quality, we deliver natural stone that combines strength, beauty, and lasting value.</p></R>
+          <R d={200}><p className="abx-p">MM Enterprises is a leading manufacturer and exporter of premium Lakha Red Granite, delivered from our own quarries with a commitment to quality.</p></R>
           <div className="abx-feats">{features.map(([ic, t, d], k) => (
-            <R key={t} d={300 + k * 90}><A href="/about" className="abx-feat"><Ic n={ic} size={40} sw={1.5} className="ic" /><span><b>{t}</b><small>{d}</small></span><Ic n="chev" size={18} sw={2} className="ch" /></A></R>))}</div>
-          <R d={700}><div className="abx-cta"><A href="/about" className="abx-btn">Know More About Us <Ic n="arrow" size={20} sw={2} /></A><A href="/about" className="abx-watch"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></span>Watch Our Story</A></div></R>
+            <R key={t} d={300 + k * 90}><A href="/about" className="abx-feat"><Ic n={ic} size={40} sw={1.5} className="ic" /><span><b>{t}</b></span><Ic n="chev" size={18} sw={2} className="ch" /></A></R>))}</div>
+          <R d={700}><div className="abx-cta"><A href="/about" className="abx-btn">Know More About Us <Ic n="arrow" size={20} sw={2} /></A></div></R>
         </div>
         <R d={150} className="abx-media">
           <div className="abx-frame">
@@ -59,7 +59,6 @@ export default function AboutShowcase() {
             <div className="abx-img">
               {slides.map((x, k) => <img key={x.src} src={x.src} alt={x.t} className={k === i ? 'on' : ''} />)}
               <div className="abx-badge"><span><Ic n="pin" size={20} sw={2} /></span><div><b>{s.t}</b><small>{s.s}</small></div></div>
-              <A href="/about" className="abx-play" aria-label="Watch our story"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></A>
               <button className="abx-nav l" onClick={() => go(-1)} aria-label="Previous"><Ic n="chev" size={20} sw={2.4} /></button>
               <button className="abx-nav r" onClick={() => go(1)} aria-label="Next"><Ic n="chev" size={20} sw={2.4} /></button>
             </div>

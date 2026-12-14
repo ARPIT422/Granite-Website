@@ -1,5 +1,4 @@
 import { Reveal } from './ui'
-import { markets } from '../lib/data'
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const feats = [
@@ -8,6 +7,29 @@ const feats = [
   ['Export Documentation', <svg key="c" viewBox="0 0 24 24" width="30" height="30" {...S}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l5 5v3M14 3v5h5M8 12h5M8 16h3" /><circle cx="17" cy="17" r="3.5" /><path d="m15.5 17 1.2 1.2 2-2.2" /></svg>],
   ['Port-ready Loading', <svg key="d" viewBox="0 0 24 24" width="30" height="30" {...S}><path d="M3 21V9l9-5 9 5v12M7 21V12h10v9M3 9h18M9 12v9M12 12v9M15 12v9" /></svg>],
 ]
+
+const rays = [
+  ['M476 236Q430 140 346 138', 346, 138], ['M476 236Q530 150 591 131', 591, 131], ['M476 236Q380 190 298 201', 298, 201],
+  ['M476 236Q535 200 595 205', 595, 205], ['M476 236Q560 205 633 203', 633, 203], ['M476 236Q370 240 300 308', 300, 308],
+  ['M476 236Q385 280 362 372', 362, 372], ['M476 236Q600 255 669 364', 669, 364], ['M482 246Q520 330 562 440', 562, 440],
+]
+function RaysFx() {
+  return (
+    <svg className="rx-fx" viewBox="0 0 850 669" aria-hidden="true">
+      <defs><filter id="rxg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+      {[0, 1, 2].map(i => <circle key={i} className="rx-org" cx="476" cy="236" r="9" style={{ animationDelay: i + 's' }} />)}
+      <g filter="url(#rxg)">
+        {rays.map(([d, x, y], i) => { const dl = (i * 0.4).toFixed(2) + 's'; return (
+          <g key={i} style={{ '--d': dl }}>
+            <path className="rx-tail" d={d} pathLength="1" />
+            <path className="rx-ray" d={d} pathLength="1" />
+            <circle className="rx-ring" cx={x} cy={y} r="6" />
+            <circle className="rx-dot" cx={x} cy={y} r="4" />
+          </g>) })}
+      </g>
+    </svg>
+  )
+}
 
 export default function ReachShowcase() {
   return (
@@ -18,17 +40,13 @@ export default function ReachShowcase() {
         <span className="rx-rule" aria-hidden="true" />
       </Reveal>
       <div className="rx-grid">
-        <Reveal className="rx-art"><img src="/reach-art.jpg" alt="Globe with export routes from India, a container ship and red granite blocks" loading="lazy" /></Reveal>
+        <Reveal className="rx-art"><div className="rx-stage"><img src="/reach-art.jpg" alt="Globe with export routes from India, a container ship and red granite blocks" loading="lazy" /><RaysFx /></div></Reveal>
         <div className="rx-info">
           <Reveal><div className="rx-copy">
             <h3>From Our Quarries to Global Projects</h3>
             <p>From block yard to container, we ship premium Indian granite to builders, dealers and designers across continents &mdash; with export documentation, secure packing and port-ready loading handled for you.</p>
           </div></Reveal>
           <Reveal d={120}><ul className="rx-feats">{feats.map(([t, ic]) => <li key={t}><span className="rx-ic">{ic}</span><b>{t}</b></li>)}</ul></Reveal>
-          <Reveal d={200}>
-            <p className="rx-mk"><svg viewBox="0 0 24 24" width="22" height="22" {...S}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" /></svg>Our Export Markets<i /></p>
-            <div className="rx-chips">{markets.map((m, i) => <span key={m} style={{ animationDelay: i * 60 + 'ms' }}>{m}</span>)}</div>
-          </Reveal>
         </div>
       </div>
     </section>
