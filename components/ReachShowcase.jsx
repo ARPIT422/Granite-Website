@@ -1,3 +1,4 @@
+import './ReachExtra.css'
 import { Reveal } from './ui'
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -47,6 +48,7 @@ export default function ReachShowcase() {
             <p>From block yard to container, we ship premium Indian granite to builders, dealers and designers across continents &mdash; with export documentation, secure packing and port-ready loading handled for you.</p>
           </div></Reveal>
           <Reveal d={120}><ul className="rx-feats">{feats.map(([t, ic]) => <li key={t}><span className="rx-ic">{ic}</span><b>{t}</b></li>)}</ul></Reveal>
+          <Reveal d={200}><div className="rx-stats">{[['25+', 'Countries Served'], ['1000+', 'Granite Varieties'], ['6', 'Surface Finishes']].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div></Reveal>
         </div>
       </div>
     </section>

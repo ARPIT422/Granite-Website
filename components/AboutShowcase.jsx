@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { A } from './ui'
+import './AboutSlides.css'
 
 const R = ({ d = 0, className = '', children }) => <div className={'rv2 ' + className} style={{ '--d': d + 'ms' }}>{children}</div>
 
@@ -18,7 +19,13 @@ const Ic = ({ n, size = 24, sw = 1.7, className = '' }) => <svg className={class
 
 const features = [['mountain', 'Own Quarries', 'Direct and reliable sourcing'], ['factory', 'Advanced Processing', 'Precise and consistent finish'], ['shield', 'Quality Controlled', 'Rigorous inspection at every stage'], ['globe', 'Global Supply', 'Serving clients worldwide']]
 const stats = [['mountain', 500, 'Acres of Quarry Area'], ['factory', 100000, 'Sq. Ft. Processing Facility'], ['layers', 1000, 'Granite Variety in 6 Finishes'], ['globe', 25, 'Countries Served']]
-const slides = [{ src: '/quarry.jpg', t: 'Our Quarry', s: 'Lakha Red Granite' }, { src: '/hero-bg.jpg', t: 'Our Yard', s: 'Blocks & Slabs' }]
+const slides = [
+  { src: '/quarry.jpg', t: 'Our Quarry', s: 'Lakha Red Granite' },
+  { src: '/hero-bg.jpg', t: 'Our Yard', s: 'Blocks & Slabs' },
+  { src: '/about/entrance.jpg', t: 'Grand Entrances', s: 'Steps, Columns & Facades' },
+  { src: '/about/lobby.jpg', t: 'Luxury Interiors', s: 'Feature Walls & Counters' },
+]
+const SLIDE_MS = 5000
 
 function Stat({ icon, to, label, d, run }) {
   const [n, setN] = useState(0)
@@ -33,34 +40,39 @@ function Stat({ icon, to, label, d, run }) {
 
 export default function AboutShowcase() {
   const [i, setI] = useState(0)
-  const act = useRef(0)
+  const [prev, setPrev] = useState(-1)   // photo currently flying away
+  const cur = useRef(0), last = useRef(0)
   const sec = useRef(null)
   const [on, setOn] = useState(false)
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= 0.3) setOn(true); else if (e.intersectionRatio < 0.12) setOn(false) }, { threshold: [0, 0.05, 0.12, 0.2, 0.3] })
     o.observe(sec.current); return () => o.disconnect()
   }, [])
-  const go = d => { act.current = Date.now(); setI(x => (x + d + slides.length) % slides.length) }
-  useEffect(() => { const t = setInterval(() => { if (Date.now() - act.current > 6000) setI(x => (x + 1) % slides.length) }, 4500); return () => clearInterval(t) }, [])
+  const next = () => {
+    if (Date.now() - last.current < 3000) return          // never faster than one photo per 3s
+    last.current = Date.now()
+    const from = cur.current, to = (from + 1) % slides.length
+    cur.current = to; setPrev(from); setI(to)
+  }
+  useEffect(() => { if (prev < 0) return; const t = setTimeout(() => setPrev(-1), 1300); return () => clearTimeout(t) }, [prev])
+  // one steady timer, only while the section is on screen
+  useEffect(() => { if (!on) return; last.current = Date.now(); const t = setInterval(next, SLIDE_MS); return () => clearInterval(t) }, [on])
   const s = slides[i]
   return (
     <section id="about" ref={sec} className={'abx' + (on ? ' on' : '')}>
       <div className="abx-grid">
         <div className="abx-text">
           <R><h2>Crafting Natural Stone.<br />Building <em>Timeless Legacies.</em></h2></R>
-          <R d={200}><p className="abx-p">MM Enterprises is a leading manufacturer and exporter of premium Lakha Red Granite, delivered from our own quarries with a commitment to quality.</p></R>
+          <R d={200}><p className="abx-p">MM Enterprises is a leading manufacturer and exporter of premium Lakha Red Granite. Sourced directly from our own quarries and processed with precision, our stone is known for its rich red tone, uniform texture and lasting strength. Every block, slab and tile is inspected before dispatch, so builders, dealers and designers worldwide receive material they can trust.</p></R>
           <div className="abx-feats">{features.map(([ic, t, d], k) => (
             <R key={t} d={300 + k * 90}><A href="/about" className="abx-feat"><Ic n={ic} size={40} sw={1.5} className="ic" /><span><b>{t}</b></span><Ic n="chev" size={18} sw={2} className="ch" /></A></R>))}</div>
-          <R d={700}><div className="abx-cta"><A href="/about" className="abx-btn">Know More About Us <Ic n="arrow" size={20} sw={2} /></A></div></R>
         </div>
         <R d={150} className="abx-media">
           <div className="abx-frame">
             <div className="abx-plate" />
             <div className="abx-img">
-              {slides.map((x, k) => <img key={x.src} src={x.src} alt={x.t} className={k === i ? 'on' : ''} />)}
-              <div className="abx-badge"><span><Ic n="pin" size={20} sw={2} /></span><div><b>{s.t}</b><small>{s.s}</small></div></div>
-              <button className="abx-nav l" onClick={() => go(-1)} aria-label="Previous"><Ic n="chev" size={20} sw={2.4} /></button>
-              <button className="abx-nav r" onClick={() => go(1)} aria-label="Next"><Ic n="chev" size={20} sw={2.4} /></button>
+              {slides.map((x, k) => <img key={x.src} src={x.src} alt={x.t} className={(k === i ? 'on' : '') + (k === prev ? ' prev' : '')} />)}
+              <div className="abx-badge" key={'b' + i}><span><Ic n="pin" size={20} sw={2} /></span><div><b>{s.t}</b><small>{s.s}</small></div></div>
             </div>
           </div>
         </R>
