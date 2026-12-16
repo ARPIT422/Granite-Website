@@ -5,8 +5,19 @@
 .rx-stats b{display:block;font:600 clamp(26px,2.8vw,46px)/1 'Cormorant Garamond',Georgia,serif;color:#fff}
 .rx-stats span{display:block;margin-top:6px;font:400 clamp(12px,.95vw,15px)/1.3 Inter,sans-serif;color:rgba(255,255,255,.7);letter-spacing:.04em}
 .rx-cta{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);flex-wrap:wrap}
-.rx-btn{display:inline-flex;align-items:center;gap:.8em;padding:1.05em 1.6em;border-radius:12px;font:700 clamp(12px,.95vw,15px)/1 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#c8142f,#7a0718);box-shadow:0 12px 28px rgba(160,10,35,.45);transition:transform .35s,box-shadow .35s}
+.rx-btn{display:inline-flex;align-items:center;gap:.8em;padding:1.05em 1.6em;border-radius:12px;font:700 clamp(12px,.95vw,15px)/1 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--r45,#c8142f),var(--r20,#7a0718));box-shadow:0 12px 28px rgba(var(--q28,160,10,35),.45);transition:transform .35s,box-shadow .35s}
 .rx-btn i{font-style:normal;font-size:1.3em;line-height:.7;transition:transform .35s}
-.rx-btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(200,20,45,.55)}.rx-btn:hover i{transform:translateX(5px)}
+.rx-btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(var(--q29,200,20,45),.55)}.rx-btn:hover i{transform:translateX(5px)}
 .rx-cta span{flex:1 1 220px;max-width:340px;font:400 clamp(12px,.95vw,15px)/1.5 Inter,sans-serif;color:rgba(255,255,255,.72)}
 @media(max-width:640px){.rx-stats{grid-template-columns:repeat(3,1fr)}.rx-stats div{padding-right:8px;margin-right:8px}.rx-cta span{max-width:none}}
+
+/* v3: three reassurance lines under the stats + a little more breathing room */
+.rx-notes{list-style:none;margin:0;padding:clamp(16px,1.8vw,26px) 0 0;display:grid;gap:clamp(11px,1.1vw,16px)}
+.rx-notes li{display:flex;align-items:flex-start;gap:14px;font:400 clamp(14px,1.12vw,18px)/1.55 Inter,sans-serif;color:rgba(255,255,255,.86)}
+.rx-notes li i{flex:none;margin-top:.2em;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--r42,#ff4258);border:1px solid rgba(var(--q30,255,66,88),.5);background:rgba(var(--q31,120,6,22),.35)}
+.rx#reach{padding:50px 5% 96px}
+.rx#reach .rx-grid{margin-top:6px}
+.rx#reach .rx-feats{margin:clamp(30px,3.4vw,52px) 0 clamp(28px,3vw,46px)}
+.rx#reach .rx-stats{margin-bottom:clamp(8px,1vw,14px)}
+.rx#reach .rx-copy h3{margin-bottom:clamp(14px,1.4vw,20px)}
+@media(max-width:1000px){.rx#reach{padding:38px 5% 68px}.rx#reach .rx-feats{margin:28px 0 26px}.rx-notes li{font-size:14px}}

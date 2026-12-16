@@ -32,8 +32,8 @@ export default function ContactForm() {
         </form>}</Tilt></Reveal>
         <Reveal d={150}><Tilt as="aside" max={4} className="asd">
           <div className="ai"><span className="ico"><Icon d={I.pin} /></span><div><small>Office Address</small><p>MM Enterprises<br />{ADDRESS}</p></div></div>
-          <div className="ai"><span className="ico"><Icon d={I.phone} /></span><div><small>Phone</small><p><A href="tel:+910000000000">+91 00000 00000</A></p></div></div>
-          <div className="ai"><span className="ico"><Icon d={I.mail} /></span><div><small>Email</small><p><A href="mailto:info@mmenterprises.in">info@mmenterprises.in</A></p></div></div>
+          <div className="ai"><span className="ico"><Icon d={I.phone} /></span><div><small>Phone</small><p><A href="tel:+919929417407">+91 99294 17407</A></p></div></div>
+          <div className="ai"><span className="ico"><Icon d={I.mail} /></span><div><small>Email</small><p><A href="mailto:info@mmenterprisesexport.com">info@mmenterprisesexport.com</A></p></div></div>
           <div className="ai"><span className="ico"><Icon d={I.clock} /></span><div><small>Hours</small><p>Mon – Sat, 9:30 AM – 6:30 PM</p></div></div>
           <div className="ab"><span>Export enquiries answered within 24 hours</span><A className="btn small" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query=' + MAPQ}>Open in Google Maps</A></div>
         </Tilt></Reveal>

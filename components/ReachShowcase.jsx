@@ -49,6 +49,9 @@ export default function ReachShowcase() {
           </div></Reveal>
           <Reveal d={120}><ul className="rx-feats">{feats.map(([t, ic]) => <li key={t}><span className="rx-ic">{ic}</span><b>{t}</b></li>)}</ul></Reveal>
           <Reveal d={200}><div className="rx-stats">{[['25+', 'Countries Served'], ['1000+', 'Granite Varieties'], ['6', 'Surface Finishes']].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div></Reveal>
+          <Reveal d={300}><ul className="rx-notes">
+            {['Custom packing \u2014 crates, A-frames and euro pallets built around your order.', 'Complete paperwork \u2014 invoice, packing list and certificate of origin prepared by our team.', 'One point of contact from block selection to port dispatch, with regular shipment updates.'].map(t => <li key={t}><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i><span>{t}</span></li>)}
+          </ul></Reveal>
         </div>
       </div>
     </section>
