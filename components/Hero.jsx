@@ -11,11 +11,11 @@ export default function Hero() {
   const ref = useRef(null)
   const on = useInView(ref, { wait: 1900 })
   const [go, setGo] = useState(false)
-  // Always start on the original photo; begin the slideshow only after the other photos are loaded (no flicker).
+  // Always start on the original photo. The other photos are fetched AND decoded first, so the cross-fades never hitch.
   useEffect(() => {
-    let done = 0, dead = false
-    const fin = () => { if (!dead && ++done === 2) setGo(true) }
-    ;['/hero-1.jpg', '/hero-2.jpg'].forEach(u => { const im = new Image(); im.onload = im.onerror = fin; im.src = u })
+    let dead = false
+    const load = u => new Promise(res => { const im = new Image(); im.src = u; (im.decode ? im.decode() : Promise.resolve()).then(res, res) })
+    Promise.all(['/hero-1.jpg', '/hero-2.jpg'].map(load)).then(() => { if (!dead) requestAnimationFrame(() => setGo(true)) })
     return () => { dead = true }
   }, [])
   return (

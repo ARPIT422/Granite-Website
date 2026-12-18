@@ -1,15 +1,15 @@
 /* How We Work - white marble, 4 linked cards with photos */
-.how{position:relative;overflow:hidden;padding:84px 5% 150px;background:#fff}
+.how{position:relative;overflow:hidden;padding:56px 5% 60px;background:#fff}
 .how-head{text-align:center;position:relative;z-index:2}
 .how-head .eyebrow{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--r18,#8f0f1f);font-weight:700;letter-spacing:.42em}
 .how-ln{width:58px;height:2px;background:linear-gradient(90deg,transparent,var(--r51,#a3112a));transform:scaleX(0);transform-origin:right;transition:transform .9s .3s cubic-bezier(.22,.8,.2,1)}
 .how-ln:last-child{background:linear-gradient(270deg,transparent,var(--r51,#a3112a));transform-origin:left}
 .how-head.in .how-ln{transform:scaleX(1)}
-.how-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,4.1vw,64px);color:#111;margin:8px 0 14px}
+.how-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(32px,3.7vw,58px);color:#111;margin:6px 0 12px}
 .how-head h2 em{color:var(--r52,#b3102b);font-style:italic;font-weight:600}
 .how-rule{display:block;width:clamp(120px,14vw,190px);height:3px;margin:0 auto;border-radius:3px;background:linear-gradient(90deg,var(--r20,#7a0718),var(--r53,#d11a35),var(--r20,#7a0718));transform:scaleX(0);transition:transform 1s .5s cubic-bezier(.22,.8,.2,1)}
 .how-head.in .how-rule{transform:scaleX(1)}
-.how-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;max-width:1320px;margin:84px auto 0}
+.how-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;max-width:1320px;margin:72px auto 0}
 .how-cell{min-width:0}
 .how-card{position:relative;height:100%;display:flex;flex-direction:column;text-align:center;padding:62px 0 0;border-radius:30px;background:linear-gradient(180deg,#fff 0,#fdf3f3 62%,#f8e4e4 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 26px 54px rgba(var(--q34,120,22,34),.13),0 3px 0 rgba(255,255,255,.9) inset;transition:transform .5s cubic-bezier(.22,.8,.2,1),box-shadow .5s}
 .how-card:hover{transform:translateY(-8px);box-shadow:0 38px 70px rgba(var(--q34,120,22,34),.22),0 3px 0 rgba(255,255,255,.9) inset}
@@ -21,7 +21,7 @@
 .how-no{align-self:center;position:relative;margin:2px 0 10px;min-width:78px;padding:6px 18px;font:700 15px/1 Inter,sans-serif;letter-spacing:.14em;color:#fff;background:linear-gradient(180deg,var(--r54,#c5152f),var(--r55,#80061a));clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);filter:drop-shadow(0 4px 4px rgba(var(--q36,90,0,12),.3))}
 .how-card h3{font:600 clamp(26px,2.5vw,38px)/1.1 'Cormorant Garamond',Georgia,serif;color:#111;margin:0 0 10px}
 .how-card p{font:400 15px/1.55 Inter,sans-serif;color:#3b3b3b;margin:0 auto 22px;max-width:84%}
-.how-img{position:relative;margin-top:auto;height:clamp(150px,13vw,200px);overflow:hidden;border-radius:0 0 30px 30px}
+.how-img{position:relative;margin-top:auto;height:clamp(130px,10.5vw,165px);overflow:hidden;border-radius:0 0 30px 30px}
 .how-img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.14);transition:transform 1.6s cubic-bezier(.22,.8,.2,1)}
 .how-cell.in .how-img img{transform:scale(1)}
 .how-card:hover .how-img img{transform:scale(1.07)}
@@ -34,20 +34,14 @@
 .how-cell.in .how-no{animation:howDrop .6s .5s ease forwards}
 @keyframes howPop{to{transform:scale(1);opacity:1}}
 @keyframes howDrop{to{opacity:1;transform:none}}
-/* red granite corners */
-.how-rock{position:absolute;bottom:0;z-index:1;height:clamp(60px,9vw,130px);background:url(/work/selection.jpg) center/cover;pointer-events:none}
-.how-rock.l{left:0;width:24%;clip-path:polygon(0 38%,16% 22%,34% 46%,58% 62%,100% 88%,100% 100%,0 100%)}
-.how-rock.r{right:0;width:38%;clip-path:polygon(0 100%,0 90%,34% 80%,62% 56%,84% 34%,100% 18%,100% 100%)}
 @media(max-width:1100px){.how-grid{grid-template-columns:repeat(2,1fr);row-gap:90px}.how-cell .how-card:after{display:none!important}}
-@media(max-width:640px){.how{padding:64px 6% 110px}.how-grid{grid-template-columns:1fr;gap:80px;margin-top:70px}.how-head .eyebrow{letter-spacing:.3em;gap:10px}.how-ln{width:30px}.how-img{height:180px}}
+@media(max-width:640px){.how{padding:48px 6% 56px}.how-grid{grid-template-columns:1fr;gap:80px;margin-top:70px}.how-head .eyebrow{letter-spacing:.3em;gap:10px}.how-ln{width:30px}.how-img{height:180px}}
 @media(prefers-reduced-motion:reduce){.how-cell .how-ic,.how-cell .how-no{opacity:1;transform:none;animation:none!important}.how-img img{transform:none!important}}
 /* hide the site-wide heading ornaments so only this section's own lines show */
 .how-head .eyebrow:before,.how-head .eyebrow:after,.how-head:after{display:none!important}
-.how-rock{height:clamp(80px,12vw,180px)}
 
 /* v2: pure white section, red corner rocks removed, shorter vertically */
 .how{background:#fff!important;padding:46px 5% 48px}
-.how-rock{display:none!important}
 .how-grid{margin-top:60px;gap:28px}
 .how-card{padding-top:52px;background:#fff;border-color:#f1e8e8;box-shadow:0 18px 40px rgba(var(--q37,60,20,25),.1),0 2px 6px rgba(var(--q37,60,20,25),.05)}
 .how-card:hover{box-shadow:0 28px 56px rgba(var(--q37,60,20,25),.16)}
